@@ -1,0 +1,57 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+		
+		<wdc:tableSearchResult title="" pressTableItem="onPressItem" pressTableDataRec="onTabDataRecPur" showBtnDetail="true">
+			<wdc:tableHeaderText>
+				<Toolbar>
+					<content>
+						<Text text="{i18n>tableResult} ( {flt>/cntResPur} / {flt>/maxCntPur} )"/>
+					</content>
+				</Toolbar>								
+			</wdc:tableHeaderText>
+			<wdc:tableColumns>
+				<wdc:TableColumnSortable title="{i18n>fieldMat}" pathSort="Matnr" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text wrapping="false" text="{Matnr}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>fieldMatDesc}" pathSort="Descri" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{Descri}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>fieldMatTyp}" pathSort="Mtart" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{Mtart} {MtartTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>fieldMatExManu}" pathSort="Mfrpn" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{Mfrpn}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>fieldMatGr}" pathSort="Matkl" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{Matkl}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>fieldMatGrSub}" pathSort="MatklTxt" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{MatklTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+			</wdc:tableColumns>
+			<wdc:tableColDetail>
+			</wdc:tableColDetail>	
+			<wdc:tableItemFunc>
+				<VBox>
+					<items>
+						<core:Icon size="1rem" src="sap-icon://alert" tooltip="{i18n>itemInactive}" visible="{= ${StateCode} === 'Inactive' ? true : false }" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">	
+						</core:Icon>
+					</items>
+				</VBox>
+			</wdc:tableItemFunc>				
+		</wdc:tableSearchResult>		
+
+</core:FragmentDefinition>

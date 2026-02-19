@@ -1,0 +1,30 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+
+			<wdc:filterTabItem showFilterBtn="false" showFilterReset="true" title="{i18n>mdmMatBoard}" key="matboa" showNewButton="false" showFilterFields="true" showSearchFieldId="true"
+					showInfoBtn="true" showMaxCountFld="true" changeMaxCount="onChangeMaxCountBoa" initMaxCount="100" showFilterInac="true" showFilterInacText="{i18n>filterInact}"
+					showFilterInacTool="{i18n>filterInactTooltip}" model="" modelPath="/mdmobjSet('ZMDMMATBRD')/MATBRDONE" errorFilterModel="onErrorModel">
+					<wdc:filterFields>
+						<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewBoardFilterFields" type="XML"/>
+					</wdc:filterFields>
+					<wdc:tableResult>
+						<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewBoardTableResult" type="XML"/>
+					</wdc:tableResult>
+					<wdc:tableResultDetail>
+						<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewBoardTableResultDetail" type="XML"/>
+					</wdc:tableResultDetail>
+					<wdc:content>
+						
+					</wdc:content>
+					<wdc:helpInfoContent>
+						<mvc:XMLView viewName="wema/bc/component/js/help/helpInfo">
+							<mvc:customData>
+								<core:CustomData key="binding" value="SE" writeToDom="false" />
+								<core:CustomData key="case" value="MB" writeToDom="false" />
+							</mvc:customData>
+						</mvc:XMLView>
+					</wdc:helpInfoContent>
+				</wdc:filterTabItem>
+				
+</core:FragmentDefinition>

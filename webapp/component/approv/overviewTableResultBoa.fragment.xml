@@ -1,0 +1,23 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+		
+		<wdc:tableSearchResult title="" pressTableItem="onPressItem" pressTableDataRec="onTabDataRecBoa" showBtnDetail="true" >
+			<wdc:tableHeaderText>
+				<Toolbar>
+					<content>
+						<Text text="{i18n>tableResult} ( {flt>/cntResAct} / {flt>/maxCntBoa} )"/>
+					</content>
+				</Toolbar>								
+			</wdc:tableHeaderText>
+			<wdc:tableColumns>			
+				<core:Fragment fragmentName="wema.mdmmat.component.approv.overviewTableResultColumns" type="XML"/>				
+			</wdc:tableColumns>
+			<wdc:tableColDetail>
+			</wdc:tableColDetail>	
+			<wdc:tableItemFunc>
+
+			</wdc:tableItemFunc>				
+		</wdc:tableSearchResult>		
+
+</core:FragmentDefinition>

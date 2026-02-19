@@ -1,0 +1,41 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+		
+				
+				<wdc:TableColumnSortable title="{i18n>reqCaseType}" pathSort="CasetypeTxt" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{CasetypeTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>reqState}" pathSort="StateTxt" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{StateTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>reqTypeId}" pathSort="Typeid" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{Typeid}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>reqCreator}" pathSort="CreatorTxt" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{CreatorTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>reqCreatdat}" pathSort="Creatdat" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{path : 'Creatdat',type : 'sap.ui.model.type.Date',formatOptions: { style : 'long', UTC: true } }"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<!-- <wdc:TableColumnSortable title="{i18n>reqApproval}" pathSort="ApprovalTxt" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{ApprovalTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable title="{i18n>reqApprovdat}" pathSort="Approvdat" minScreenWidth="Tablet" demandPopin="true">
+					<wdc:tableListField>
+						<Text text="{path : 'Approvdat',type : 'sap.ui.model.type.Date',formatOptions: { style : 'long', UTC: true	} }"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable> -->			
+
+</core:FragmentDefinition>

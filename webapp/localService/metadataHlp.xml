@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<edmx:Edmx Version="1.0"
+	xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+	xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZBCHLP_SRV" xml:lang="en"
+			sap:schema-version="1"
+			xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+			<EntityType Name="ZBCOBJ" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Object" />
+				</Key>
+				<Property Name="Object" Type="Edm.String" Nullable="false"
+					MaxLength="30" sap:unicode="false" sap:label="Object"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+				<NavigationProperty Name="hlpview"
+					Relationship="ZBCHLP_SRV.hlpview" FromRole="FromRole_hlpview"
+					ToRole="ToRole_hlpview" />
+			</EntityType>
+			<EntityType Name="ZBCHLPVIEW" sap:content-version="1">
+				<Key>
+					<PropertyRef Name="Object" />
+					<PropertyRef Name="Hlpkey" />
+				</Key>
+				<Property Name="Object" Type="Edm.String" Nullable="false"
+					MaxLength="30" sap:unicode="false" sap:label="Object"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+				<Property Name="Hlpkey" Type="Edm.String" Nullable="false"
+					MaxLength="30" sap:unicode="false" sap:label="HlpView Key"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+				<Property Name="Hlpval1" Type="Edm.String" Nullable="false"
+					MaxLength="100" sap:unicode="false" sap:label="HlpView Value"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+				<Property Name="Hlpval2" Type="Edm.String" Nullable="false"
+					MaxLength="100" sap:unicode="false" sap:label="HlpView Value"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+				<Property Name="Hlpval3" Type="Edm.String" Nullable="false"
+					MaxLength="100" sap:unicode="false" sap:label="HlpView Value"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false" />
+			</EntityType>
+			<Association Name="hlpview" sap:content-version="1">
+				<End Type="ZBCHLP_SRV.ZBCOBJ" Multiplicity="1"
+					Role="FromRole_hlpview" />
+				<End Type="ZBCHLP_SRV.ZBCHLPVIEW" Multiplicity="*"
+					Role="ToRole_hlpview" />
+				<ReferentialConstraint>
+					<Principal Role="FromRole_hlpview">
+						<PropertyRef Name="Object" />
+					</Principal>
+					<Dependent Role="ToRole_hlpview">
+						<PropertyRef Name="Object" />
+					</Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZBCHLP_SRV_Entities"
+				m:IsDefaultEntityContainer="true"
+				sap:supported-formats="atom json xlsx">
+				<EntitySet Name="ZBCOBJSet" EntityType="ZBCHLP_SRV.ZBCOBJ"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false"
+					sap:pageable="false" sap:content-version="1" />
+				<EntitySet Name="ZBCHLPVIEWSet"
+					EntityType="ZBCHLP_SRV.ZBCHLPVIEW" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:pageable="false"
+					sap:content-version="1" />
+				<AssociationSet Name="hlpviewSet"
+					Association="ZBCHLP_SRV.hlpview" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1">
+					<End EntitySet="ZBCOBJSet" Role="FromRole_hlpview" />
+					<End EntitySet="ZBCHLPVIEWSet" Role="ToRole_hlpview" />
+				</AssociationSet>
+			</EntityContainer>
+			<atom:link rel="self"
+				href="http://wicx10ci05.wicor.org:8000/sap/opu/odata/sap/zbchlp_srv/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom" />
+			<atom:link rel="latest-version"
+				href="http://wicx10ci05.wicor.org:8000/sap/opu/odata/sap/zbchlp_srv/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom" />
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

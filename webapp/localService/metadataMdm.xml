@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edmx:Edmx xmlns:sap="http://www.sap.com/Protocols/SAPData" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+<edmx:DataServices m:DataServiceVersion="2.0">
+<Schema xml:lang="en" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" sap:schema-version="1" Namespace="ZMDM_SRV">
+<EntityType sap:content-version="1" Name="mdmobj">
+<Key>
+<PropertyRef Name="Object"/>
+</Key>
+<Property Name="Object" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="MDM Object" sap:unicode="false" MaxLength="40" Nullable="false" Type="Edm.String"/>
+<Property Name="Description" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="MDM Description" sap:unicode="false" MaxLength="100" Nullable="false" Type="Edm.String"/>
+<NavigationProperty Name="CUST" ToRole="ToRole_toCustomer" FromRole="FromRole_toCustomer" Relationship="ZMDM_SRV.toCustomer"/>
+</EntityType>
+<EntityType sap:content-version="1" Name="customer">
+<Key>
+<PropertyRef Name="Object"/>
+<PropertyRef Name="Id"/>
+</Key>
+<Property Name="Country" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Country" sap:unicode="false" MaxLength="3" Type="Edm.String"/>
+<Property Name="Object" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="MDM Object" sap:unicode="false" MaxLength="40" Nullable="false" Type="Edm.String"/>
+<Property Name="Id" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="ID" sap:unicode="false" MaxLength="40" Nullable="false" Type="Edm.String"/>
+<Property Name="Search" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Explanation" sap:unicode="false" MaxLength="50" Type="Edm.String"/>
+<Property Name="Name" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Name" sap:unicode="false" MaxLength="35" Type="Edm.String"/>
+<Property Name="Street" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Street" sap:unicode="false" MaxLength="35" Type="Edm.String"/>
+<Property Name="City" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="City" sap:unicode="false" MaxLength="35" Type="Edm.String"/>
+<Property Name="PostlCode" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Postal Code" sap:unicode="false" MaxLength="10" Type="Edm.String"/>
+<Property Name="Countryiso" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="ISO code" sap:unicode="false" MaxLength="2" Type="Edm.String"/>
+<Property Name="CountryTxt" sap:filterable="false" sap:sortable="false" sap:updatable="false" sap:creatable="false" sap:label="Long name" sap:unicode="false" MaxLength="50" Type="Edm.String"/>
+</EntityType>
+
+<Association sap:content-version="1" Name="toCustomer">
+<End Type="ZMDM_SRV.mdmobj" Role="FromRole_toCustomer" Multiplicity="1"/>
+<End Type="ZMDM_SRV.customer" Role="ToRole_toCustomer" Multiplicity="*"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_toCustomer">
+<PropertyRef Name="Object"/>
+</Principal>
+<Dependent Role="ToRole_toCustomer">
+<PropertyRef Name="Object"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<EntityContainer Name="ZMDM_SRV_Entities" sap:supported-formats="atom json xlsx" m:IsDefaultEntityContainer="true">
+<EntitySet sap:content-version="1" Name="mdmobjSet" sap:updatable="false" sap:creatable="false" sap:pageable="false" sap:deletable="false" EntityType="ZMDM_SRV.mdmobj"/>
+<EntitySet sap:content-version="1" Name="customerSet" sap:updatable="false" sap:creatable="false" sap:pageable="false" sap:deletable="false" EntityType="ZMDM_SRV.customer"/>
+<AssociationSet sap:content-version="1"
+	Name="toCustomerSet" sap:updatable="false" sap:creatable="false"
+	sap:deletable="false" Association="ZMDM_SRV.toCustomer">
+<End Role="FromRole_toCustomer" EntitySet="mdmobjSet"/>
+<End Role="ToRole_toCustomer" EntitySet="customerSet"/>
+</AssociationSet>
+</EntityContainer>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="http://wicx10ci05.wicor.org:8000/sap/opu/odata/sap/ZMDM_SRV/$metadata" rel="self"/>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="http://wicx10ci05.wicor.org:8000/sap/opu/odata/sap/ZMDM_SRV/$metadata" rel="latest-version"/>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

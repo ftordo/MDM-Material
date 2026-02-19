@@ -1,0 +1,22 @@
+{
+    "name": "zmdmcustomer",
+    "version": "1.0.0",
+    "description": "mdm customer",
+    "main": "webapp/index.html",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "deploy": "ui5 build preload --clean-dest --config ui5-deploy.yaml --include-task=generateManifestBundle generateCachebusterInfo"
+    },
+    "author": "KBK0171",
+    "license": "ISC",
+    "devDependencies": {
+        "@sap/ux-ui5-tooling": "^1.6.4",
+        "@ui5/cli": "^2.14.9"
+    },
+    "ui5": {
+        "dependencies": [
+            "@sap/ux-ui5-tooling"
+        ]
+    },
+    "dependencies": {}
+}

@@ -1,0 +1,650 @@
+{
+	"_version": "1.8.0",
+	"sap.app": {
+		"id": "wema.mdmmat",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"sourceTemplate": {
+			"id": "ui5template.basicSAPUI5ApplicationProject",
+			"version": "1.40.12"
+		},
+		"dataSources": {
+			"mdm": {
+				"uri": "/sap/opu/odata/sap/zmdm_srv",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadataMdm.xml" 
+				}
+			},
+			"hlpview": {
+				"uri": "/sap/opu/odata/sap/zbchlp_srv",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadataHlp.xml"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"fullWidth": true,
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_belize"
+		]
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "wema.mdmmat.component.app.main",
+			"type": "XML"
+		},
+		"dependencies": {
+			"minUI5Version": "1.30.0",
+			"libs": {
+				"sap.ui.layout": {},
+				"sap.ui.core": {},
+				"sap.m": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "wema.mdmmat.i18n.i18n"
+				}
+			},
+			"": {
+				"dataSource": "mdm",
+				"settings" : {
+                    "defaultCountMode": "None"
+                }
+			},
+			"hlpview": {
+				"dataSource": "hlpview"
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "wema.mdmmat.component",
+				"controlAggregation": "pages",
+				"controlId": "idAppControl",
+				"clearControlAggregation": false,
+				"transition": "show",
+				"bypassed": {
+					"target": "notFound"
+				}
+			},
+			"routes": [
+				{
+					"name": "overview",
+					"pattern": "",
+					"target": [
+						"Overview"
+					]
+				},
+				{
+					"name": "overviewread",
+					"pattern": "read",
+					"target": [
+						"Overviewread"
+					]
+				},
+				{
+					"name": "apprMatOver",
+					"pattern": "requestMat",
+					"target": [
+						"ApprMatOver"
+					]
+				},
+				{
+					"name": "reqMatOver",
+					"pattern": "requestMatR",
+					"target": [
+						"ReqMatOver"
+					]
+				},
+				{
+					"name": "detailPur",
+					"pattern": "detailPur/{id}",
+					"target": [
+						"DetailPur"
+					]
+				},
+				{
+					"name": "detailPurUpd",
+					"pattern": "detailPurUpd/{id}",
+					"target": [
+						"DetailPurUpd"
+					]
+				},
+				{
+					"name": "detailPap",
+					"pattern": "detailPap/{id}",
+					"target": [
+						"DetailPap"
+					]
+				},
+				{
+					"name": "detailPapUpd",
+					"pattern": "detailPapUpd/{id}",
+					"target": [
+						"DetailPapUpd"
+					]
+				},
+				{
+					"name": "detailBoa",
+					"pattern": "detailBoa/{id}",
+					"target": [
+						"DetailBoa"
+					]
+				},				
+				{
+					"name": "detailBoaUpd",
+					"pattern": "detailBoaUpd/{id}",
+					"target": [
+						"DetailBoaUpd"
+					]
+				},
+				{
+					"name": "createPur",
+					"pattern": "createPur:?query:",
+					"target": [
+						"CreatePur"
+					]
+				},
+				{
+					"name": "createPap",
+					"pattern": "createPap:?query:",
+					"target": [
+						"CreatePap"
+					]
+				}, 
+				{
+					"name": "createBoa",
+					"pattern": "createBoa:?query:",
+					"target": [
+						"CreateBoa"
+					]
+				},
+				{
+					"name": "updatePur",
+					"pattern": "updatePur/{id}",
+					"target": [
+						"UpdatePur"
+					]
+				}, 
+				{
+					"name": "requestPur",
+					"pattern": "detailPurUpd/{id}/requestPur/{reqId}",
+					"target": [
+						"RequestPur"
+					]
+				},
+				{
+					"name": "requestPurRead",
+					"pattern": "detailPur/{id}/requestPurRead/{reqId}",
+					"target": [
+						"RequestPurRead"
+					]
+				},
+				{
+					"name": "requestPurAprUpd",
+					"pattern": "requestPurAprUpd/{reqId}",
+					"target": [
+						"RequestPurAprUpd"
+					]
+				},
+				{
+					"name": "requestPurAprCrt",
+					"pattern": "requestPurAprCrt/{reqId}",
+					"target": [
+						"RequestPurAprCrt"
+					]
+				},
+				{
+					"name": "requestPurAprRUpd",
+					"pattern": "requestPurAprRUpd/{reqId}",
+					"target": [
+						"RequestPurAprRUpd"
+					]
+				},
+				{
+					"name": "requestPurAprRCrt",
+					"pattern": "requestPurAprRCrt/{reqId}",
+					"target": [
+						"RequestPurAprRCrt"
+					]
+				},
+				{
+					"name": "requestBoa",
+					"pattern": "detailBoaUpd/{id}/requestBoa/{reqId}",
+					"target": [
+						"RequestBoa"
+					]
+				},
+				{
+					"name": "requestBoaRead",
+					"pattern": "detailBoa/{id}/requestBoaRead/{reqId}",
+					"target": [
+						"RequestBoaRead"
+					]
+				},
+				{
+					"name": "requestBoaAprUpd",
+					"pattern": "requestBoaAprUpd/{reqId}",
+					"target": [
+						"RequestBoaAprUpd"
+					]
+				},
+				{
+					"name": "requestBoaAprCrt",
+					"pattern": "requestBoaAprCrt/{reqId}",
+					"target": [
+						"RequestBoaAprCrt"
+					]
+				},
+				{
+					"name": "requestBoaAprRUpd",
+					"pattern": "requestBoaAprRUpd/{reqId}",
+					"target": [
+						"RequestBoaAprRUpd"
+					]
+				},
+				{
+					"name": "requestBoaAprRCrt",
+					"pattern": "requestBoaAprRCrt/{reqId}",
+					"target": [
+						"RequestBoaAprRCrt"
+					]
+				},
+				{
+					"name": "requestPap",
+					"pattern": "detailPapUpd/{id}/requestPap/{reqId}",
+					"target": [
+						"RequestPap"
+					]
+				},
+				{
+					"name": "requestPapRead",
+					"pattern": "detailPap/{id}/requestPapRead/{reqId}",
+					"target": [
+						"RequestPapRead"
+					]
+				},
+				{
+					"name": "requestPapAprUpd",
+					"pattern": "requestPapAprUpd/{reqId}",
+					"target": [
+						"RequestPapAprUpd"
+					]
+				},
+				{
+					"name": "requestPapAprCrt",
+					"pattern": "requestPapAprCrt/{reqId}",
+					"target": [
+						"RequestPapAprCrt"
+					]
+				},
+				{
+					"name": "requestPapAprRUpd",
+					"pattern": "requestPapAprRUpd/{reqId}",
+					"target": [
+						"RequestPapAprRUpd"
+					]
+				},
+				{
+					"name": "requestPapAprRCrt",
+					"pattern": "requestPapAprRCrt/{reqId}",
+					"target": [
+						"RequestPapAprRCrt"
+					]
+				},				
+				{
+					"name": "reqMatPaper",
+					"pattern": "requestMatPaper/{id}",
+					"target": [
+						"ReqMatPaper"
+					]
+				},				
+				{
+					"name": "reqMatPaperR",
+					"pattern": "requestMatPaperR/{id}",
+					"target": [
+						"ReqMatPaperR"
+					]
+				},
+				{
+					"name": "reqMatPaperRUpd",
+					"pattern": "requestMatPaperRUpd/{id}",
+					"target": [
+						"ReqMatPaperRUpd"
+					]
+				},
+				{
+					"name": "reqMatPaperUpd",
+					"pattern": "requestMatPaperUpd/{id}",
+					"target": [
+						"ReqMatPaperUpd"
+					]
+				},
+				{
+					"name": "reqMatBoard",
+					"pattern": "requestMatBoard/{id}",
+					"target": [
+						"ReqMatBoard"
+					]
+				},
+				{
+					"name": "reqMatBoardR",
+					"pattern": "requestMatBoardR/{id}",
+					"target": [
+						"ReqMatBoardR"
+					]
+				},
+				{
+					"name": "reqMatBoardRUpd",
+					"pattern": "requestMatBoardRUpd/{id}",
+					"target": [
+						"ReqMatBoardRUpd"
+					]
+				},
+				{
+					"name": "reqMatBoardUpd",
+					"pattern": "requestMatBoardUpd/{id}",
+					"target": [
+						"ReqMatBoardUpd"
+					]
+				},
+				{
+					"name": "reqMatPurch",
+					"pattern": "requestMatPurch/{id}",
+					"target": [
+						"ReqMatPurch"
+					]
+				},
+				{
+					"name": "reqMatPurchR",
+					"pattern": "requestMatPurchR/{id}",
+					"target": [
+						"ReqMatPurchR"
+					]
+				},
+				{
+					"name": "reqMatPurchRUpd",
+					"pattern": "requestMatPurchRUpd/{id}",
+					"target": [
+						"ReqMatPurchRUpd"
+					]
+				},
+				{
+					"name": "reqMatPurchUpd",
+					"pattern": "requestMatPurchUpd/{id}",
+					"target": [
+						"ReqMatPurchUpd"
+					]
+				}
+			],
+			"targets": {
+				"Overview": {
+					"viewPath": "wema.mdmmat.component.overview",
+					"viewId": "overview",
+					"viewName": "overview"
+				},
+				"Overviewread": {
+					"viewPath": "wema.mdmmat.component.overview",
+					"viewId": "overviewR",
+					"viewName": "overviewR"
+				},
+				"ApprMatOver": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvMat",
+					"viewName": "approvMat"
+				},
+				"ReqMatOver": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvMatR",
+					"viewName": "approvMatR"
+				},
+				"DetailPur": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detail",
+					"viewName": "detail"
+				},
+				"DetailPurUpd": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detailUpd",
+					"viewName": "detailUpd"
+				},
+				"DetailPap": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detailPap",
+					"viewName": "detailPap"
+				},
+				"DetailBoa": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detailBoa",
+					"viewName": "detailBoa"
+				},
+				"DetailPapUpd": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detailPapUpd",
+					"viewName": "detailPapUpd"
+				},
+				"DetailBoaUpd": {
+					"viewPath": "wema.mdmmat.component.detail",
+					"viewId": "detailBoaUpd",
+					"viewName": "detailBoaUpd"
+				},
+				"CreatePur": {
+					"viewPath": "wema.mdmmat.component.create",
+					"viewId": "createPur",
+					"viewName": "createPur"
+				},
+				"CreatePap": {
+					"viewPath": "wema.mdmmat.component.create",
+					"viewId": "createPap",
+					"viewName": "createPap"
+				},
+				"CreateBoa": {
+					"viewPath": "wema.mdmmat.component.create",
+					"viewId": "createBoa",
+					"viewName": "createBoa"
+				},
+				"UpdatePur": {
+					"viewPath": "wema.mdmmat.component.create",
+					"viewId": "updatePur",
+					"viewName": "updatePur"
+				},
+				"RequestBoa": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoa",
+					"viewName": "requestBoa"
+				},
+				"RequestBoaRead": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoaRead",
+					"viewName": "requestBoaRead"
+				},
+				"RequestBoaAprCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoaAprCrt",
+					"viewName": "requestBoaAprCrt"
+				},
+				"RequestBoaAprRCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoaAprRCrt",
+					"viewName": "requestBoaAprRCrt"
+				},
+				"RequestBoaAprUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoaAprUpd",
+					"viewName": "requestBoaAprUpd"
+				},
+				"RequestBoaAprRUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestBoaAprRUpd",
+					"viewName": "requestBoaAprRUpd"
+				},
+				"RequestPap": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPap",
+					"viewName": "requestPap"
+				},
+				"RequestPapRead": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPapRead",
+					"viewName": "requestPapRead"
+				},
+				"RequestPapAprCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPapAprCrt",
+					"viewName": "requestPapAprCrt"
+				},
+				"RequestPapAprRCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPapAprRCrt",
+					"viewName": "requestPapAprRCrt"
+				},
+				"RequestPapAprUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPapAprUpd",
+					"viewName": "requestPapAprUpd"
+				},
+				"RequestPapAprRUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPapAprRUpd",
+					"viewName": "requestPapAprRUpd"
+				},
+				"RequestPur": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPur",
+					"viewName": "requestPur"
+				},
+				"RequestPurRead": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPurRead",
+					"viewName": "requestPurRead"
+				},
+				"RequestPurAprUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPurAprUpd",
+					"viewName": "requestPurAprUpd"
+				},
+				"RequestPurAprCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPurAprCrt",
+					"viewName": "requestPurAprCrt"
+				},
+				"RequestPurAprRUpd": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPurAprRUpd",
+					"viewName": "requestPurAprRUpd"
+				},
+				"RequestPurAprRCrt": {
+					"viewPath": "wema.mdmmat.component.request",
+					"viewId": "requestPurAprRCrt",
+					"viewName": "requestPurAprRCrt"
+				},
+				"notFound": {
+					"viewPath": "wema.mdmmat.component.app",
+					"viewId": "notFound",
+					"viewName": "notFound"
+				},
+				"ReqMatPaper": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPap",
+					"viewName": "approvDetailPap"
+				},
+				"ReqMatPaperR": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPapR",
+					"viewName": "approvDetailPapR"
+				},
+				"ReqMatPaperUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPapUpd",
+					"viewName": "approvDetailPapUpd"
+				},
+				"ReqMatPaperRUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPapRUpd",
+					"viewName": "approvDetailPapRUpd"
+				},
+				"ReqMatBoard": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailBoa",
+					"viewName": "approvDetailBoa"
+				},
+				"ReqMatBoardR": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailBoaR",
+					"viewName": "approvDetailBoaR"
+				},
+				"ReqMatBoardUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailBoaUpd",
+					"viewName": "approvDetailBoaUpd"
+				},
+				"ReqMatBoardRUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailBoaRUpd",
+					"viewName": "approvDetailBoaRUpd"
+				},
+				"ReqMatPurch": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPur",
+					"viewName": "approvDetailPur"
+				},				
+				"ReqMatPurchR": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPurR",
+					"viewName": "approvDetailPurR"
+				},
+				"ReqMatPurchUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPurUpd",
+					"viewName": "approvDetailPurUpd"
+				},
+				"ReqMatPurchRUpd": {
+					"viewPath": "wema.mdmmat.component.approv",
+					"viewId": "approvDetailPurRUpd",
+					"viewName": "approvDetailPurRUpd"
+				}				
+			}
+		}
+	}
+}

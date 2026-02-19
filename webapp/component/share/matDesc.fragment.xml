@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="{i18n>dialTitDesc}" >
+        <content>
+            <Table items="{matModel>/item/descriptions}">
+                <columns>
+                    <Column width="12rem">
+                        <Text text="{i18n>dialDescSpras}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>dialDescDesc}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>Langu}" />
+                            <Text text="{matModel>MatDescri}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <endButton>
+            <Button text="{i18n>close}" press="onCloseDescDial"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,12 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" controllerName="wema.mdmmat.component.overview.overview"
+	xmlns:wd="wema.bc.component.template.page" xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml">
+	
+		<wd:searchPageMulti title="{i18n>mdmTitleMaterial}" class="sapMNavItem sapUiView sapUiXMLView" pressNew="onPressNew" pressTab="onPressTab">
+			<wd:filterTabs>
+				<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewPurchaseCrt" type="XML"/>
+				<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewBoard" type="XML"/>
+				<core:Fragment fragmentName="wema.mdmmat.component.overview.overviewPaperCrt" type="XML"/>			
+			</wd:filterTabs>
+		</wd:searchPageMulti>
+</mvc:View>

@@ -1,0 +1,49 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"	xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page"	xmlns:wdc="wema.bc.component.template.pageContent"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+
+	<wdc:filterItem label="{i18n>mattype}" pathSrv="Mtart" filterSize="m">
+		<wdc:content>
+			<Select forceSelection="false" items="{helpdata>/dflt/purType}" width="100%">
+				<items>
+					<core:Item text="{helpdata>Hlpval1}" key="{helpdata>Hlpkey}" />
+				</items>
+			</Select>
+		</wdc:content>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matgroup}" pathSrv="Matkl" filterSize="m">
+		<wdc:content>
+			<Select forceSelection="false" items="{path:'helpdata>/dflt/matGr', sorter: { path: 'Hlpkey' } }" showSecondaryValues= "true" width="100%">
+				<items>
+					<core:ListItem key="{helpdata>Hlpkey}" text="{helpdata>Hlpkey}" additionalText= "{helpdata>Hlpval1} {= ${helpdata>Hlpval2} ? '/' : '' } {helpdata>Hlpval2}"/>
+<!-- 					<core:Item text="{helpdata>Hlpkey} {helpdata>Hlpval1}" key="{helpdata>Hlpkey}" /> -->
+				</items>
+			</Select>
+		</wdc:content>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>fieldMat} {i18n>fieldMatDesc}" pathSrv="Descri" filterSize="m">
+		<wdc:content>
+			<Input></Input>
+		</wdc:content>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>fieldMatExManu}" pathSrv="Mfrpn" filterSize="m">
+		<wdc:content>
+			<!-- <Input></Input> -->
+			<Select forceSelection="false" items="{helpdata>/dflt/matManu}" width="100%">
+				<items>
+					<core:Item text="{helpdata>Hlpval1}" key="{helpdata>Hlpval1}" />
+				</items>
+			</Select>
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_MAT_EXT_MANU" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="purch" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+
+</core:FragmentDefinition>

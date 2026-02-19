@@ -1,0 +1,87 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:m="sap.m"
+	xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" controllerName="wema.mdmmat.component.approv.approvDetailBoa"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:wd="wema.bc.component.template.page" xmlns:wdct="wema.bc.component.template.pageContent">
+
+	<wd:detailPage footerVisibile="true">
+		<wd:header>
+			<wdct:header title="{i18n>mdmTitleMaterial} {i18n>mdmMatBoard} {req>/Id}"
+				subtitle="{i18n>mdmTitleSubReq} {req>/Reqid}" shovNavBackBtn="false">
+				<wdct:headerActions>
+					<wdct:headerAction icon="sap-icon://nav-back" text="{i18n>navback}" buttonType="Emphasized" tool="{i18n>navback}" press="onPressBack"></wdct:headerAction>
+					<wdct:headerAction icon="sap-icon://show" text="{i18n>showDiff}" buttonType="Emphasized"	tool="{i18n>showDiff}" press="onShowDiff"></wdct:headerAction>
+				</wdct:headerActions>
+				<wdct:headerContent>
+
+				</wdct:headerContent>
+			</wdct:header>
+		</wd:header>
+
+		<wd:sections>
+			<wdct:section title="{i18n>requestSubSecData}">
+				<wdct:subSections>
+					<wdct:sectionSub title="">
+						<wdct:content>
+							<f:SimpleForm editable="true"
+								layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+								labelSpanL="3" labelSpanM="3" labelSpanS="12"
+								adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+								emptySpanM="4" emptySpanS="0" columnsXL="2" columnsL="2"
+								columnsM="1" singleContainerFullSize="false">
+								<f:content>
+									<core:Title text="Old data" />
+									<m:Label text="{i18n>fieldMatDesc}" />
+									<m:Text text="{req>/oldItem/descri}" ></m:Text>
+									<m:Label text="{i18n>fieldMatTyp}" />
+									<m:Text text="{req>/oldItem/mtartTxt}" />
+									<m:Label text="{i18n>fieldMatGr}" />
+									<m:Text text="{req>/oldItem/matklTxt}"></m:Text>
+									<m:Label text="{i18n>fieldMatUom}" />
+									<m:Text text="{req>/oldItem/meinsTxt}"></m:Text>
+									<core:Title text="New data" />
+									<m:Label text="{i18n>fieldMatDesc}" />
+									<m:Text text="{req>/newItem/descri}" ></m:Text>
+									<m:Label text="{i18n>fieldMatTyp}" />
+									<m:Text text="{req>/newItem/mtartTxt}" />
+									<m:Label text="{i18n>fieldMatGr}" />
+									<m:Text text="{req>/newItem/matklTxt}"></m:Text>
+									<m:Label text="{i18n>fieldMatUom}" />
+									<m:Text text="{req>/newItem/meinsTxt}"></m:Text>
+								</f:content>
+							</f:SimpleForm>
+						</wdct:content>
+					</wdct:sectionSub>
+				</wdct:subSections>
+			</wdct:section>
+			<wdct:section title="{i18n>requestSubSecReqNotes}">
+				<wdct:subSections>
+					<wdct:sectionSub title="">
+						<wdct:content>
+							<m:VBox>
+								<m:items>
+									<core:Fragment fragmentName="wema.mdmmat.component.share.matReqNote" type="XML"/>
+								</m:items>
+							</m:VBox>							
+						</wdct:content>
+					</wdct:sectionSub>
+				</wdct:subSections>
+			</wdct:section>
+			<wdct:section title="{i18n>requestSubSecDesci}">
+				<wdct:subSections>
+					<wdct:sectionSub title="">
+						<wdct:content>
+							<m:VBox>
+								<m:items>
+									<core:Fragment fragmentName="wema.mdmmat.component.share.matReqDecision" type="XML"/>
+								</m:items>
+							</m:VBox>							
+						</wdct:content>
+					</wdct:sectionSub>
+				</wdct:subSections>
+			</wdct:section>
+		</wd:sections>
+
+		<wd:footer>
+
+		</wd:footer>
+	</wd:detailPage>
+</mvc:View>

@@ -1,0 +1,32 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+ 	 xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout">
+	
+	<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+				labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+				emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+		<f:content>
+			<Label text="{i18n>fieldMat}" required="{matModel>/item/reqfield/Matnr}"/>
+			<Input value="{matModel>/item/material/Matnr}" editable="{matModel>/item/editfield/Matnr}" />
+			<Label text="{i18n>fieldMatDesc}" required="{matModel>/item/reqfield/Descri}" />
+			<Input value="{matModel>/item/material/Descri}" editable="{matModel>/item/editfield/Descri}" />	
+			<Button icon="sap-icon://form" press="onPressDesc" tooltip="{i18n>fieldDescBtn}">
+				<layoutData>
+					<l:GridData span="XL1 L1 M1 S3" />
+				</layoutData>
+			</Button>
+			<Label text="{i18n>fieldPoTxt}" required="{matModel>/item/reqfield/Potxt}" />
+			<Input value="{matModel>/item/material/Potxt}" editable="{matModel>/item/editfield/Potxt}" />
+			<Label text="{i18n>fieldMatExManu}" required="{matModel>/item/reqfield/Mfrpn}" />
+			<Input value="{matModel>/item/material/Mfrpn}" editable="{matModel>/item/editfield/Mfrpn}" />									
+			<Label text="{i18n>fieldMatTyp}" required="{matModel>/item/reqfield/MtartTxt}" />
+			<Input value="{matModel>/item/material/MtartTxt}" editable="{matModel>/item/editfield/MtartTxt}" />
+			<Label text="{i18n>fieldMatGroup}" required="{matModel>/item/reqfield/Matkl}" />
+			<Input value="{matModel>/item/material/Matkl} {matModel>/item/material/MatklTxt}" editable="{matModel>/item/editfield/Matkl}" />
+			<Label text="{i18n>fieldMatUom}" required="{matModel>/item/reqfield/MeinsTxt}" />
+			<Input value="{matModel>/item/material/MeinsTxt}" editable="{matModel>/item/editfield/MeinsTxt}" />
+			<Label text="{i18n>fieldMatPlant}" required="{matModel>/item/reqfield/Plantscodeline}" />
+			<Input value="{matModel>/item/material/Plantscodeline}" editable="{matModel>/item/editfield/Plantscodeline}" />
+		</f:content>
+	</f:SimpleForm>
+	
+</core:FragmentDefinition>

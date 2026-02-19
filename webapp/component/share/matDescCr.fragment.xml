@@ -1,0 +1,51 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="{i18n>dialTitDesc}" >
+        <content>
+            <Table >
+                <columns>
+                    <Column width="12rem">
+                        <Text text="{i18n>dialDescSpras}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>dialDescDesc}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>/item/descriptions/DE/Langu}" />
+                            <Input value="{matModel>/item/descriptions/DE/MatDescri}" type="Text" maxLength="40" />
+                        </cells>
+                    </ColumnListItem>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>/item/descriptions/FR/Langu}" />
+                            <Input value="{matModel>/item/descriptions/FR/MatDescri}" type="Text" maxLength="40" />
+                        </cells>
+                    </ColumnListItem>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>/item/descriptions/ES/Langu}" />
+                            <Input value="{matModel>/item/descriptions/ES/MatDescri}" type="Text" maxLength="40" />
+                        </cells>
+                    </ColumnListItem>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>/item/descriptions/UK/Langu}" />
+                            <Input value="{matModel>/item/descriptions/UK/MatDescri}" type="Text" maxLength="40" />
+                        </cells>
+                    </ColumnListItem>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{matModel>/item/descriptions/RU/Langu}" />
+                            <Input value="{matModel>/item/descriptions/RU/MatDescri}" type="Text" maxLength="40" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <endButton>
+            <Button text="{i18n>close}" press="onCloseMoreDescDial"></Button>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

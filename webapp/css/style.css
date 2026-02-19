@@ -1,0 +1,16 @@
+/* Enter your custom styles here */
+.sapMListTblHeader>.sapMTableTH  {
+	padding-top: 0px;
+	padding-bottom: 0px;
+	border-right: 1px solid #e5e5e5;
+}
+
+.wemaTableHeaderBtnStyle {
+	
+}
+
+button.wemaTableHeaderBtnStyle > span {
+	padding-left: 0rem!important;
+	padding-right: 0rem!important;
+	text-align: left!important;
+}

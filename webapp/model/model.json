@@ -1,0 +1,125 @@
+{
+  "headerExpanded": true,
+  "selectedItem": {
+
+  },
+  "ProductCollection": [
+    {
+      "Id": "1239102",
+      "Name": "Name 1",
+      "Vorname": "Vorname 1",
+      "Ort": "Zürich",
+      "Adresse": "Bahnhofstrasse",
+      "AdressNr": "6",
+      "Plz": "8000",
+      "Land": "Switzerland",
+      "LandTxt": "Switzerland",
+      "Bemerkung": "Bester Kunde"
+    },
+    {
+      "Id": "1239103",
+      "Name": "Schneider",
+      "Vorname": "Paul",
+      "Ort": "Paris",
+      "Adresse": "Rue de la loi",
+      "AdressNr": "712",
+      "Plz": "650000",
+      "Land": "France",
+      "LandTxt": "France",
+      "Bemerkung": "Le e La"
+    },
+    {
+      "Id": "1239104",
+      "Name": "Kuster",
+      "Vorname": "Franz",
+      "Ort": "Berlin",
+      "Adresse": "Strasse",
+      "AdressNr": "5",
+      "Plz": "88000",
+      "Land": "Germany",
+      "LandTxt": "Germany",
+      "Bemerkung": ""
+    },
+    {
+      "Id": "1239105",
+      "Name": "Zeiter",
+      "Vorname": "Fisch",
+      "Ort": "Hamburg",
+      "Adresse": "im Hafen",
+      "AdressNr": "6",
+      "Plz": "44000",
+      "Land": "Germany",
+      "LandTxt": "Germany",
+      "Bemerkung": "Bester Fisch"
+    },
+    {
+      "Id": "1239106",
+      "Name": "Switzerlander",
+      "Vorname": "Max",
+      "Ort": "Zermatt",
+      "Adresse": "näbet Saas Fee",
+      "AdressNr": "",
+      "Plz": "3920",
+      "Land": "Switzerland",
+      "LandTxt": "Switzerland",
+      "Bemerkung": ""
+    },
+    {
+      "Id": "1239107",
+      "Name": "Giovanotti",
+      "Vorname": "Paulo",
+      "Ort": "Rom",
+      "Adresse": "via Vatikano",
+      "AdressNr": "54a",
+      "Plz": "23000000",
+      "Land": "Italy",
+      "LandTxt": "Italy",
+      "Bemerkung": "Bella Italia"
+    },
+    {
+      "Id": "1239108",
+      "Name": "Tomba",
+      "Vorname": "Alberto",
+      "Ort": "IT",
+      "Adresse": "Valle Vasco",
+      "AdressNr": "",
+      "Plz": "80000000000",
+      "Land": "Italy",
+      "LandTxt": "Italy",
+      "Bemerkung": "Best wos het gäh :-)"
+    },
+    {
+      "Id": "1239109",
+      "Name": "Walter",
+      "Vorname": "Franz",
+      "Ort": "Bern",
+      "Adresse": "im Bundeshuus",
+      "AdressNr": "1",
+      "Plz": "3000",
+      "Land": "Switzerland",
+      "LandTxt": "Switzerland",
+      "Bemerkung": "Unser Politiker"
+    }
+  ],
+  "Land" : [
+    {
+      "key" : "Switzerland",
+      "name" : "Switzerland"
+    },
+    {
+      "key" : "Germany",
+      "name" : "Germany"
+    },
+    {
+      "key" : "France",
+      "name" : "France"
+    },
+    {
+      "key" : "Italy",
+      "name" : "Italy"
+    }
+  ],
+  "Filter" : {
+    "text": "Filtered by: nothing"
+  }
+}

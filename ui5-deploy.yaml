@@ -1,0 +1,36 @@
+specVersion: '2.2'
+metadata:
+  name: zmdmmaterial
+type: application
+framework:
+  name: SAPUI5
+  version: "1.76.1"
+  libraries:
+    - name: sap.f
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.unified
+    - name: sap.uxap
+    - name: sap.ui.layout
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertError: true
+        target:
+          url: https://apps-sbx.weidmann-group.com
+          client: 100
+          auth: basic
+          ignoreCertError: true
+        credentials:
+          username: env:UI5_USERNAME
+          password: env:UI5_PASSWORD
+        app:
+          name: ZWDMDM_MATERIAL
+          package: Z_APP_MDM_UI5
+          transport: X10K900738

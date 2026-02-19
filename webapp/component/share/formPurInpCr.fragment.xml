@@ -1,0 +1,152 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+ 	 xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml"  xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	
+	<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+								labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+								emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+		<f:content>
+			<Label text="{i18n>fieldMat}" required="{matModel>/item/reqfield/Matnr}" visible="{matModel>/item/visifield/Matnr}"/>
+			<Input value="{matModel>/item/material/Matnr}" maxLength="18" change="onChangeTmpMatnr" valueState="{matModel>/item/state/Matnr}" valueStateText="{i18n>reqFieldError}" 
+				editable="{matModel>/item/editfield/Matnr}" visible="{matModel>/item/visifield/Matnr}"/>
+			<Label text="{i18n>fieldMatTemp}" required="{matModel>/item/reqfield/TmpMatnr}" visible="{matModel>/item/visifield/TmpMatnr}"/>
+			<Input value="{matModel>/item/material/TmpMatnr}" maxLength="18" change="onChangeTmpMatnr" valueState="{matModel>/item/state/TmpMatnr}" valueStateText="{i18n>reqFieldError}" 
+				editable="{matModel>/item/editfield/TmpMatnr}" visible="{matModel>/item/visifield/TmpMatnr}"/>
+			<Label text="{i18n>fieldMatWerk}" required="{matModel>/item/reqfield/MainWerk}" visible="{matModel>/item/visifield/MainWerk}"/>
+			<Select selectedKey="{matModel>/item/material/MainWerk}" items="{flt>/tmp/werks}" change="onChangeWerk" enabled="{matModel>/item/editfield/MainWerk}"
+					valueState="{matModel>/item/state/MainWerk}" valueStateText="{i18n>reqFieldError}" forceSelection="false" visible="{matModel>/item/visifield/MainWerk}">
+				<items>
+					<core:Item text="{flt>Hlpkey} {flt>Hlpval1}" key="{flt>Hlpkey}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>fieldMatDesc}" required="{matModel>/item/reqfield/Descri}" visible="{matModel>/item/visifield/Descri}"/>
+			<Input value="{matModel>/item/material/Descri}" maxLength="40" valueState="{matModel>/item/state/Descri}" valueStateText="{i18n>reqFieldError}" change="onChangeInput" 
+				editable="{matModel>/item/editfield/Descri}" visible="{matModel>/item/visifield/Descri}"/>
+			<Button icon="sap-icon://form" press="onPressMoreDesc" tooltip="{i18n>fieldMoreDescBtn}" visible="{matModel>/item/visifield/Descri}">
+				<layoutData>
+					<l:GridData span="XL1 L1 M1 S3" />
+				</layoutData>
+			</Button>
+			<Label text="{i18n>fieldPoTxt}" required="{matModel>/item/reqfield/Potxt}" visible="{matModel>/item/visifield/Potxt}"/>
+			<Input value="{matModel>/item/material/Potxt}" maxLength="250" editable="{matModel>/item/editfield/Potxt}" valueState="{matModel>/item/state/Potxt}" valueStateText="{i18n>reqFieldError}" 
+				change="onChangeInput" visible="{matModel>/item/visifield/Potxt}"/>
+			<Label text="{i18n>fieldMatExManu}" required="{matModel>/item/reqfield/Mfrpn}" visible="{matModel>/item/visifield/Mfrpn}"/>
+			<Input value="{matModel>/item/material/Mfrpn}" maxLength="40" editable="{matModel>/item/editfield/Mfrpn}" valueState="{matModel>/item/state/Mfrpn}" valueStateText="{i18n>reqFieldError}" 
+				change="onChangeInput" visible="{matModel>/item/visifield/Mfrpn}"/>
+			<Label text="{i18n>fieldMatTyp}" required="{matModel>/item/reqfield/Mtart}" visible="{matModel>/item/visifield/Mtart}"/>
+			<Select selectedKey="{matModel>/item/material/Mtart}" valueState="{matModel>/item/state/Mtart}" valueStateText="{i18n>reqFieldError}"
+					items="{helpdata>/dflt/purType}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/Mtart}" visible="{matModel>/item/visifield/Mtart}">
+				<items>
+					<core:Item text="{helpdata>Hlpval1}" key="{helpdata>Hlpkey}" />
+				</items>										
+			</Select>
+			<!-- <Button icon="sap-icon://clear-all" press="onPressDelVal" tooltip="{i18n>fieldDelVal}" app:pathValue="Mtart" visible="{matModel>/item/visifield/Mtart}">
+				<layoutData>
+					<l:GridData span="XL1 L1 M1 S3" />
+				</layoutData>
+			</Button> -->
+			<Label text="{i18n>fieldMatGroup}" required="{matModel>/item/reqfield/Matkl}" visible="{matModel>/item/visifield/Matkl}"/>
+			<Select selectedKey="{matModel>/item/material/Matkl}" valueState="{matModel>/item/state/Matkl}" valueStateText="{i18n>reqFieldError}" visible="{matModel>/item/visifield/Matkl}"
+					items="{ path:'helpdata>/dflt/matGr', sorter: { path: 'Hlpkey' } }" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/Matkl}" showSecondaryValues= "true">
+				<items>
+					<core:ListItem key="{helpdata>Hlpkey}" text="{helpdata>Hlpkey}" additionalText= "{helpdata>Hlpval1} {= ${helpdata>Hlpval2} ? '/' : '' } {helpdata>Hlpval2}"/>
+				</items>										
+			</Select>
+			<Label text="{i18n>fieldMatUom}" required="{matModel>/item/reqfield/Meins}" visible="{matModel>/item/visifield/Meins}"/>
+			<Select selectedKey="{matModel>/item/material/Meins}" valueState="{matModel>/item/state/Meins}" valueStateText="{i18n>reqFieldError}"
+					items="{helpdata>/dflt/unitCr}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/Meins}" visible="{matModel>/item/visifield/Meins}">
+				<items>
+					<core:Item text="{helpdata>Hlpval1}" key="{helpdata>Hlpkey}" />
+				</items>									
+			</Select>			
+			<Label text="{i18n>fieldMatLGFSB}" required="{matModel>/item/reqfield/StorlocEp}" visible="{matModel>/item/visifield/StorlocEp}"/>
+			<Select selectedKey="{matModel>/item/material/StorlocEp}" valueState="{matModel>/item/state/StorlocEp}" valueStateText="{i18n>reqFieldError}" app:namesel="StorlocEp"
+					items="{ path:'flt>/tmp/storeloc', sorter: { path: 'Hlpval2' } }" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/StorlocEp}" 
+					showSecondaryValues= "true" visible="{matModel>/item/visifield/StorlocEp}">
+				<items>
+					<core:ListItem key="{flt>Hlpval2}" text="{flt>Hlpval2}" additionalText= "{flt>Hlpval3}"/>
+				</items>									
+			</Select>
+			<Text text="{matModel>/item/material/StorlocEpTxt}" visible="{matModel>/item/visifield/StorlocEp}"/>
+			<Label text="{i18n>fieldMatLGPRO}" required="{matModel>/item/reqfield/StorlocProd}" visible="{matModel>/item/visifield/StorlocProd}"/>
+			<Select selectedKey="{matModel>/item/material/StorlocProd}" valueState="{matModel>/item/state/StorlocProd}" valueStateText="{i18n>reqFieldError}" app:namesel="StorlocProd"
+					items="{ path:'flt>/tmp/storeloc', sorter: { path: 'Hlpval2' } }" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/StorlocProd}" 
+					showSecondaryValues= "true" visible="{matModel>/item/visifield/StorlocProd}">
+				<items>
+					<core:ListItem key="{flt>Hlpval2}" text="{flt>Hlpval2}" additionalText= "{flt>Hlpval3}"/>
+				</items>									
+			</Select>
+			<Text text="{matModel>/item/material/StorlocProdTxt}" visible="{matModel>/item/visifield/StorlocProd}"/>
+			<Label text="{i18n>fieldMatDISPO}" required="{matModel>/item/reqfield/MrpCon}" visible="{matModel>/item/visifield/MrpCon}"/>
+			<Select selectedKey="{matModel>/item/material/MrpCon}" valueState="{matModel>/item/state/MrpCon}" valueStateText="{i18n>reqFieldError}" visible="{matModel>/item/visifield/MrpCon}"
+					items="{ path:'flt>/tmp/dispo', sorter: { path: 'Hlpval3' }}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/MrpCon}" showSecondaryValues= "true">
+				<items>
+					<core:ListItem key="{flt>Hlpval2}" text="{flt>Hlpval3}" additionalText= "{flt>Hlpval2}"/>
+				</items>									
+			</Select>			
+			<Label text="{i18n>fieldMatEISBE}" required="{matModel>/item/reqfield/Eisbe}" visible="{matModel>/item/visifield/Eisbe}"/>
+			<Input value="{path:'matModel>/item/material/Eisbe', type:'sap.ui.model.type.Float', formatOptions: { parseAsString: true, maxIntegerDigits: 3, decimalSeparator: '.', maxFractionDigits: 10 }}" 
+				type="Number" maxLength="13" editable="{matModel>/item/editfield/Eisbe}" valueState="{matModel>/item/state/Eisbe}" valueStateText="{i18n>reqFieldError}"
+				visible="{matModel>/item/visifield/Eisbe}"/>									
+			<Label text="{i18n>fieldMatBSTRF}" required="{matModel>/item/reqfield/Bstrf}" visible="{matModel>/item/visifield/Bstrf}"/>
+			<Input value="{path:'matModel>/item/material/Bstrf', type:'sap.ui.model.type.Float', formatOptions: { precision: 10, scale: 3, parseAsString: true, maxIntegerDigits: 3, decimalSeparator: '.', maxFractionDigits: 10 }}" 
+				type="Number" maxLength="13" editable="{matModel>/item/editfield/Bstrf}" valueState="{matModel>/item/state/Bstrf}" valueStateText="{i18n>reqFieldError}"
+				visible="{matModel>/item/visifield/Bstrf}"/>									
+			<Label text="{i18n>fieldMatBSTMI}" required="{matModel>/item/reqfield/Bstmi}" visible="{matModel>/item/visifield/Bstmi}"/>
+			<Input value="{path:'matModel>/item/material/Bstmi', type:'sap.ui.model.type.Float', formatOptions: { precision: 10, scale: 3, parseAsString: true, maxIntegerDigits: 3, decimalSeparator: '.', maxFractionDigits: 10 }}" 
+				type="Number" maxLength="13" editable="{matModel>/item/editfield/Bstmi}" valueState="{matModel>/item/state/Bstmi}" valueStateText="{i18n>reqFieldError}"
+				visible="{matModel>/item/visifield/Bstmi}"/>									
+			<Label text="{i18n>fieldMatSTAWN}" required="{matModel>/item/reqfield/Stawn}" visible="{matModel>/item/visifield/Stawn}"/>
+			<Select selectedKey="{matModel>/item/material/Stawn}" items="{ path:'flt>/tmp/stawn', sorter: { path: 'Hlpval3' }}" forceSelection="false" enabled="{matModel>/item/editfield/Stawn}"
+					valueState="{matModel>/item/state/Stawn}" valueStateText="{i18n>reqFieldError}" showSecondaryValues= "true"
+					visible="{matModel>/item/visifield/Stawn}">
+				<items>
+					<core:ListItem key="{flt>Hlpval2}" text="{flt>Hlpval3}" additionalText= "{flt>Hlpval2}"/>
+				</items>									
+			</Select>
+			<Label text="{i18n>fieldMatHERKL}" required="{matModel>/item/reqfield/Herkl}" visible="{matModel>/item/visifield/Herkl}"/>
+			<Select selectedKey="{matModel>/item/material/Herkl}" items="{ path:'flt>/tmp/herkl', sorter: { path: 'Hlpval1' }}" forceSelection="false" enabled="{matModel>/item/editfield/Herkl}"
+					valueState="{matModel>/item/state/Herkl}" valueStateText="{i18n>reqFieldError}" visible="{matModel>/item/visifield/Herkl}">
+				<items>
+					<core:Item text="{flt>Hlpval1}" key="{flt>Hlpkey}" />
+				</items>									
+			</Select>
+			<Label text="{i18n>vendor}" required="{matModel>/item/reqfield/Vendor}" visible="{matModel>/item/visifield/Vendor}"/>
+			<Input value="{matModel>/item/material/Vendor}" valueState="{matModel>/item/state/Vendor}" valueStateText="{i18n>reqFieldError}" maxLength="10" 
+				editable="{matModel>/item/editfield/Vendor}" visible="{matModel>/item/visifield/Vendor}"/>
+			<Button press="onPressSrcVendor" icon="sap-icon://value-help" type="Transparent" enabled="{matModel>/item/editfield/VendorSrcBtn}" visible="{matModel>/item/visifield/Vendor}">
+				<layoutData>
+					<l:GridData span="XL1 L1 M2 S4" />
+				</layoutData>	
+			</Button>
+			<Label text="{i18n>vendorName}" required="{matModel>/item/reqfield/VendorName1}" visible="{matModel>/item/visifield/VendorName1}"/>
+			<Input value="{matModel>/item/material/VendorName1}" valueState="{matModel>/item/state/VendorName1}" valueStateText="{i18n>reqFieldError}" maxLength="40" 
+				editable="{matModel>/item/editfield/VendorName1}" visible="{matModel>/item/visifield/VendorName1}"/>
+			<Label text="{i18n>vendorPn}" required="{matModel>/item/reqfield/VendorPn}" visible="{matModel>/item/visifield/VendorPn}"/>
+			<Input value="{matModel>/item/material/VendorPn}" valueState="{matModel>/item/state/VendorPn}" valueStateText="{i18n>reqFieldError}" maxLength="40" 
+				editable="{matModel>/item/editfield/VendorPn}" visible="{matModel>/item/visifield/VendorPn}"/>
+
+			<Label text="{i18n>vendorPr}" required="{matModel>/item/reqfield/VendorPuom}" visible="{matModel>/item/visifield/VendorPuom}"/>
+			<Input value="{matModel>/item/material/VendorPuom}" valueState="{matModel>/item/state/VendorPuom}" type="Number" valueStateText="{i18n>reqFieldError}" maxLength="10" 
+				editable="{matModel>/item/editfield/VendorPuom}" placeholder="{i18n>vendorPuomPlaceh}" visible="{matModel>/item/visifield/VendorPuom}"/>
+			<Input value="{matModel>/item/material/VendorPuomTxt}" valueState="{matModel>/item/state/VendorPuomTxt}" valueStateText="{i18n>reqFieldError}" maxLength="40" 
+				editable="{matModel>/item/editfield/VendorPuomTxt}" placeholder="{i18n>vendorPuomPlacehT}" visible="{matModel>/item/visifield/VendorPuomTxt}">
+				<layoutData>
+					<l:GridData span="XL2 L2 M3 S6" />
+				</layoutData>
+			</Input>
+			<Label text="{i18n>vendorPlanDelTime}" required="{matModel>/item/reqfield/VendorDeliv}" visible="{matModel>/item/visifield/VendorDeliv}"/>
+			<StepInput value="{matModel>/item/material/VendorDeliv}" displayValuePrecision="0" min="0" max="100" step="1" largerStep="1" valueStateText="{i18n>reqFieldError}"
+					valueState="{matModel>/item/state/VendorDeliv}" description="" enabled="{matModel>/item/editfield/VendorDeliv}" visible="{matModel>/item/visifield/VendorDeliv}">
+				<layoutData>
+					<l:GridData span="XL2 L2 M3 S6" />
+				</layoutData>		
+			</StepInput>
+			
+			<Label text="{i18n>vendorSpecDt}" required="{matModel>/item/reqfield/VendorSpec}" visible="{matModel>/item/visifield/VendorSpec}"/>
+			<Input value="{matModel>/item/material/VendorSpec}" valueState="{matModel>/item/state/VendorSpec}" valueStateText="{i18n>reqFieldError}" maxLength="40" 
+				editable="{matModel>/item/editfield/VendorSpec}" visible="{matModel>/item/visifield/VendorSpec}"/>
+		</f:content>
+	</f:SimpleForm>
+	
+</core:FragmentDefinition>

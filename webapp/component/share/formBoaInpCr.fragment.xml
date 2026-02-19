@@ -1,0 +1,39 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+ 	 xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout">
+	
+	<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+								labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+								emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+		<f:content>
+			<Label text="{i18n>fieldMatDesc}" required="true" />
+			<Input value="{matModel>/item/material/Descri}" />
+			<Label text="{i18n>fieldMatTyp}" required="true" />
+			<Select selectedKey="{matModel>/item/material/Mtart}" items="{hlpview>/ZBCOBJSet('ZMDMMATPURTYP')/hlpview}">
+				<items>
+					<core:Item text="{hlpview>Hlpval1}"	key="{hlpview>Hlpkey}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>fieldMatGr}" required="true" />
+			<Select selectedKey="{matModel>/item/material/Matkl}" items="{hlpview>/ZBCOBJSet('ZMDMMATALLGROUP')/hlpview}">
+				<items>
+					<core:Item text="{hlpview>Hlpval1}"	key="{hlpview>Hlpkey}" />
+				</items>										
+			</Select>
+			<Select selectedKey="{matModel>/item/material/Extwg}" items="{hlpview>/ZBCOBJSet('ZMDMMATALLEXTGR')/hlpview}">
+				<items>
+					<core:Item text="{hlpview>Hlpval1}"	key="{hlpview>Hlpkey}" />
+				</items>
+				<layoutData>
+					<l:GridData span="XL2 L2 M2 S2" />
+				</layoutData>								
+			</Select>
+			<Label text="{i18n>fieldMatUom}" required="true" />
+			<Select selectedKey="{matModel>/item/material/Meins}" items="{hlpview>/ZBCOBJSet('ZMDMMATCREUNIT')/hlpview}">
+				<items>
+					<core:Item text="{hlpview>Hlpval1}"	key="{hlpview>Hlpkey}" />
+				</items>									
+			</Select>
+		</f:content>
+	</f:SimpleForm>
+	
+</core:FragmentDefinition>

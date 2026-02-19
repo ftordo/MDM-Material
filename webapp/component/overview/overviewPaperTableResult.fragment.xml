@@ -1,0 +1,92 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+		
+		<wdc:tableSearchResult title="" pressTableItem="onPressItemPaper" showBtnDetail="false" pressTableDataRec="onTabDataRecPap" showAsTree="false" modelForList="true">
+			<wdc:tableHeaderText>
+				<Toolbar>
+					<content>
+						<Text text="{i18n>tableResult} ( {flt>/cntResPap} / {flt>/maxCntPap} )"/>
+						<ToolbarSpacer></ToolbarSpacer>
+<!-- 						<Link emphasized="true" target="_blank" text="{i18n>matpaptempdat}" href="{flt>/matpaphreftemp}"></Link> -->
+					</content>
+				</Toolbar>								
+			</wdc:tableHeaderText>
+				<wdc:tableColumns>
+					<wdc:TableColumnSortable pathSort="Gradecode" title="{i18n>matgrcode}" minScreenWidth="Tablet" demandPopin="false" mergeDuplicates="false">
+						<wdc:tableListField>
+							 <Text text="{obj/Gradecode}"/>
+						</wdc:tableListField>							
+					</wdc:TableColumnSortable>
+					<wdc:TableColumnSortable pathSort="Thickness" title="{i18n>matthickness}" minScreenWidth="Tablet" demandPopin="false" mergeDuplicates="false">
+						<wdc:tableListField>
+							 <Text text="{obj/Thickness}"/>
+						</wdc:tableListField>							
+					</wdc:TableColumnSortable>
+				<wdc:TableColumnSortable pathSort="Prodcat" title="{i18n>matprodcat}" minScreenWidth="Tablet" demandPopin="false">
+					<wdc:tableListField>
+						<Text text="{obj/ProdcatTxt}"/>
+					</wdc:tableListField>							
+				</wdc:TableColumnSortable>
+			<wdc:TableColumnSortable pathSort="Matname" title="{i18n>fieldGlobHarmName}" minScreenWidth="Tablet" demandPopin="false">
+				<wdc:tableListField>
+					<Text text="{obj/Matname}"/>
+				</wdc:tableListField>							
+			</wdc:TableColumnSortable>
+			<wdc:TableColumnSortable pathSort="Brandname" title="{i18n>matbrandname}" minScreenWidth="Tablet" demandPopin="false">
+				<wdc:tableListField>
+					<Text text="{obj/Brandname}"/>
+				</wdc:tableListField>							
+			</wdc:TableColumnSortable>
+			<wdc:TableColumnSortable pathSort="Plant1" title="{i18n>matprodplant1}" minScreenWidth="Tablet" demandPopin="false">
+				<wdc:tableListField>
+					<Text text="{obj/Plant1}"/>
+				</wdc:tableListField>							
+			</wdc:TableColumnSortable>
+			<wdc:TableColumnSortable title="{i18n>fieldMatNr}" minScreenWidth="Tablet" demandPopin="false">
+				<wdc:tableListField>
+					<VBox width="100%" app:btn="btn">
+						<items>
+							<Button icon="sap-icon://expand" type="Transparent" press="onPressItemMatnr" app:key="paper" app:btn="btn"></Button>
+							<List items="{path:'matnr/', templateShareable:true}" mode="SingleSelectMaster" itemPress=".onPressItemToDetail" 
+								backgroundDesign="Solid" showNoData="false" visible="{visList}" app:key="paper" width="100%" class="sapUiNoContentPadding sapUiNoMarginEnd">
+								<items>
+									<CustomListItem type="Active" class="sapUiNoMarginBegin sapUiNoMarginEnd sapUiNoContentPadding">
+										<content>
+											<FlexBox alignItems="Center" width="100%" class="sapUiNoMarginBegin sapUiNoMarginEnd sapUiNoContentPadding">
+												<items>
+													<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" width="100%">
+														<Text text="{Matnr}"></Text>
+														<Label text="{Descri}"></Label>
+															<layoutData>
+																<FlexItemData growFactor="3" />
+															</layoutData>
+													</VBox>
+													<core:Icon size="1rem" src="sap-icon://alert" tooltip="{i18n>itemInactive}" visible="{= ${StateCode} === 'Inactive' ? true : false }" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+														<core:layoutData>
+															<FlexItemData growFactor="1" />
+														</core:layoutData>
+													</core:Icon>
+													<core:Icon size="1rem" src="sap-icon://navigation-right-arrow" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+															<core:layoutData>
+																<FlexItemData growFactor="1" />
+															</core:layoutData>
+														</core:Icon>
+												</items>
+											</FlexBox>
+										</content>
+									</CustomListItem>
+								</items>
+							</List>
+						</items>
+					</VBox>
+				</wdc:tableListField>							
+			</wdc:TableColumnSortable>
+				</wdc:tableColumns>	
+					<wdc:tableColDetail>
+				</wdc:tableColDetail>
+					<wdc:tableItemFunc>
+				</wdc:tableItemFunc>			
+			</wdc:tableSearchResult>		
+
+</core:FragmentDefinition>

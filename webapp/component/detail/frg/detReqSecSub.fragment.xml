@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:f="sap.ui.layout.form" 
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout">
+
+	<m:Table items="{path: 'cuSpez>/req'}" mode="SingleSelectMaster" itemPress="onPressItemReq">
+		<m:columns>		
+			<m:Column><m:Text text="{i18n>reqCaseType}" /></m:Column>
+			<m:Column><m:Text text="{i18n>reqCreatdat}" /></m:Column>
+			<m:Column><m:Text text="{i18n>reqCreator}" /></m:Column>
+			<m:Column><m:Text text="{i18n>reqState}" /></m:Column>
+			<m:Column><m:Text text="{i18n>reqApprovdat}" /></m:Column>
+			<m:Column><m:Text text="{i18n>reqApproval}" /></m:Column>
+		</m:columns>
+		<m:items>
+			<m:ColumnListItem type="Active">
+				<m:cells>
+					<m:Text text="{cuSpez>CasetypeTxt}"/>
+					<m:Text text="{path:'cuSpez>Creatdat', type:'sap.ui.model.type.Date'}"/>					
+					<m:Text text="{cuSpez>CreatorTxt}"/>
+					<m:Text text="{cuSpez>StateTxt}"/>
+					<m:Text text="{path:'cuSpez>Approvdat', type:'sap.ui.model.type.Date'}"/>
+					<m:Text text="{cuSpez>Approval}"/>
+				</m:cells>
+			</m:ColumnListItem>
+		</m:items>
+	</m:Table>
+
+</core:FragmentDefinition>

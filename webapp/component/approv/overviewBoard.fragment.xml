@@ -1,0 +1,235 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+
+			<wdc:filterTabItem showFilterBtn="false" showFilterReset="true" title="{i18n>mdmMatBoard}" key="matboa" showNewButton="false" showFilterFields="true"
+					showInfoBtn="true" showMaxCountFld="true" changeMaxCount="onChangeMaxCountBoa" initMaxCount="100"
+					model="" modelPath="/mdmobjSet('ZMDMMATBRD')/MATBRDONE" errorFilterModel="onErrorModel" showDetailTab="true">
+					<wdc:filterFields>
+						<wdc:filterItem label="{i18n>matgrcode}" pathSrv="Gradecode">
+							<wdc:content>
+								<Input showSuggestion="false" showValueHelp="{flt>/helpGCBoard}" suggestionItemSelected="onSugSel" suggest="onHelpReq" valueHelpRequest="onHelpReq" editable="true">
+									<customData>
+										<core:CustomData key="modelKey" value="E1B_U_GRE" writeToDom="false" />
+										<core:CustomData key="helpType" value="list" writeToDom="false" />
+										<core:CustomData key="helpCase" value="board" writeToDom="false" />
+									</customData>										
+								</Input>								
+							</wdc:content>
+						</wdc:filterItem>
+						<wdc:filterItem label="{i18n>matthickness}" pathSrv="Thickness">
+							<wdc:content>
+								<Input showSuggestion="false" editable="true">
+									<customData>
+										<core:CustomData key="modelKey" value="E1_U_TH_MM" writeToDom="false" />
+										<core:CustomData key="helpType" value="list" writeToDom="false" />
+										<core:CustomData key="helpCase" value="board" writeToDom="false" />
+									</customData>										
+								</Input>	
+							</wdc:content>
+						</wdc:filterItem>
+						<wdc:filterItem label="{i18n>matprodhier}" pathSrv="Prodhir">
+							<wdc:content>
+								<FlexBox alignItems="Start" width="100%">
+									<items>	
+									<Input showSuggestion="true" suggestionItemSelected="onSugSel" suggest="onHelpReq" valueHelpRequest="onHelpReq" editable="true"></Input>	
+									<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+										<customData>
+		 									<core:CustomData key="modelKey" value="PRODUCT_HIERARCHY" writeToDom="false" />
+											<core:CustomData key="helpType" value="tree" writeToDom="false" />
+											<core:CustomData key="helpCase" value="board" writeToDom="false" />
+	 									</customData>
+	 									<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Button>		
+									</items>
+								</FlexBox>	
+							</wdc:content>
+						</wdc:filterItem>
+						<wdc:filterItem label="{i18n>fieldGlobHarmName}" pathSrv="Matname">
+							<wdc:content>
+								<FlexBox alignItems="Start" width="100%">
+									<items>	
+										<Select forceSelection="false" items="{flt>/helpView/board/glob}" width="100%">
+											<items>
+												<core:Item text="{flt>val}" key="{flt>val}" />
+											</items>
+											<layoutData>
+												<FlexItemData growFactor="3" />
+											</layoutData>
+										</Select>
+ 										<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+											<customData>
+		 										<core:CustomData key="modelKey" value="HLP_EO_GLOBAL_NAME" writeToDom="false" />
+		 										<core:CustomData key="helpType" value="list" writeToDom="false" />
+		 										<core:CustomData key="helpCase" value="board" writeToDom="false" />
+	 										</customData>
+	 										<layoutData>
+												<FlexItemData growFactor="1" />
+											</layoutData>
+										</Button>
+									</items>
+								</FlexBox>	
+							</wdc:content>
+						</wdc:filterItem>
+						<wdc:filterItem label="{i18n>matbrandname}" pathSrv="Brandname">
+							<wdc:content>
+								<FlexBox alignItems="Start" width="100%">
+									<items>	
+									<Select forceSelection="false" items="{flt>/helpView/board/brand}" width="100%">
+										<items>
+											<core:Item text="{flt>val}" key="{flt>val}" />
+										</items>
+										<layoutData>
+											<FlexItemData growFactor="3" />
+										</layoutData>
+									</Select>
+									<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+										<customData>
+	 										<core:CustomData key="modelKey" value="HLP_E0_BRAND" writeToDom="false" />
+	 										<core:CustomData key="helpType" value="list" writeToDom="false" />
+	 										<core:CustomData key="helpCase" value="board" writeToDom="false" />
+ 										</customData>	
+ 										<layoutData>
+											<FlexItemData growFactor="1" />
+										</layoutData>
+									</Button>
+								</items>
+								</FlexBox>		
+							</wdc:content>
+						</wdc:filterItem>
+						<wdc:filterItem label="{i18n>matprodplant1}" pathSrv="Plant1">
+							<wdc:content>
+								<FlexBox alignItems="Start" width="100%">
+									<items>	
+										<Select forceSelection="false" items="{flt>/helpView/board/plant}" width="100%">
+											<items>
+												<core:Item text="{flt>val}" key="{flt>val}" />
+											</items>
+											<layoutData>
+												<FlexItemData growFactor="3" />
+											</layoutData>
+										</Select>
+										<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+											<customData>
+		 										<core:CustomData key="modelKey" value="HLP_E0_U_PLANT_PRODUCTION_TXT" writeToDom="false" />
+		 										<core:CustomData key="helpType" value="list" writeToDom="false" />
+		 										<core:CustomData key="helpCase" value="board" writeToDom="false" />
+		 									</customData>	
+		 									<layoutData>
+												<FlexItemData growFactor="1" />
+											</layoutData>
+										</Button>
+									</items>
+								</FlexBox>	
+							</wdc:content>
+						</wdc:filterItem>
+					</wdc:filterFields>
+					<wdc:tableResult>
+						<wdc:tableSearchResult title="" pressTableItem="onPressItemBoard" showBtnDetail="false" pressTableDataRec="onTabDataRecBoa">
+							<wdc:tableHeaderText>
+								<Toolbar>
+									<content>
+										<Text text="{i18n>tableResult} ( {flt>/cntResBoa} / {flt>/maxCntBoa} )"/>
+										<ToolbarSpacer></ToolbarSpacer>
+									</content>
+								</Toolbar>								
+							</wdc:tableHeaderText>
+							<wdc:tableColumns>
+								<wdc:TableColumnSortable pathSort="Gradecode" title="{i18n>matgrcode}" minScreenWidth="Tablet" demandPopin="false" mergeDuplicates="false">
+									<wdc:tableListField>
+										<Text text="{Gradecode}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Thickness" title="{i18n>matthickness}" minScreenWidth="Tablet" demandPopin="false" mergeDuplicates="false">
+									<wdc:tableListField>
+										<Text text="{Thickness}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Prodcat" title="{i18n>matprodcat}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{ProdcatTxt}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Matname" title="{i18n>fieldGlobHarmName}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{Matname}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Brandname" title="{i18n>matbrandname}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{Brandname}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Plant1" title="{i18n>matprodplant1}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{Plant1}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Plant2" title="{i18n>matprodplant2}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{Plant2}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+								<wdc:TableColumnSortable pathSort="Plant3" title="{i18n>matprodplant3}" minScreenWidth="Tablet" demandPopin="false">
+									<wdc:tableListField>
+										<Text text="{Plant3}"/>
+									</wdc:tableListField>							
+								</wdc:TableColumnSortable>
+							</wdc:tableColumns>	
+							<wdc:tableColDetail>
+							</wdc:tableColDetail>
+							<wdc:tableItemFunc>
+								<core:Icon	src="sap-icon://alert" tooltip="{i18n>itemInactive}" visible="{= ${StateCode} === 'Inactive' ? true : false }" class="sapUiTinyMarginTop"></core:Icon>
+							</wdc:tableItemFunc>			
+						</wdc:tableSearchResult>
+					</wdc:tableResult>
+					<wdc:tableResultDetail>
+						<List items="{detailResultBrd>/items}" mode="SingleSelectMaster" itemPress=".onPressItemBoardDetail" >
+							<headerToolbar>
+								<Toolbar>
+									<content>
+										<ToolbarSpacer></ToolbarSpacer>
+										<Button icon="sap-icon://decline" tooltip="{i18n>close}" press="onPressDetailResultClose" type="Transparent"></Button>
+									</content>
+								</Toolbar>		
+							</headerToolbar>
+							<items>
+<!-- 								<StandardListItem type="Active" title="{detailResultBrd>Matnr}" description="{detailResultBrd>Descri}" /> -->
+								<CustomListItem type="Active">
+									<FlexBox alignItems="Start">
+										<items>
+											<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom" >
+												<Text text="{detailResultBrd>Matnr}"></Text>
+												<Label text="{detailResultBrd>Descri}"></Label>
+												<layoutData>
+													<FlexItemData growFactor="3" />
+												</layoutData>
+											</VBox>
+											<core:Icon size="1rem" src="sap-icon://alert" tooltip="{i18n>itemInactive}" visible="{= ${detailResultBrd>StateCode} === 'Inactive' ? true : false }" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+												<core:layoutData>
+													<FlexItemData growFactor="1" />
+												</core:layoutData>
+											</core:Icon>
+										</items>
+									</FlexBox>
+									<HBox>
+										
+										
+									</HBox>
+								</CustomListItem>
+							</items>
+						</List>
+					</wdc:tableResultDetail>
+					<wdc:helpInfoContent>
+						<mvc:XMLView viewName="wema/bc/component/js/help/helpInfo">
+							<mvc:customData>
+								<core:CustomData key="binding" value="SE" writeToDom="false" />
+								<core:CustomData key="case" value="MB" writeToDom="false" />
+							</mvc:customData>
+						</mvc:XMLView>
+					</wdc:helpInfoContent>
+				</wdc:filterTabItem>
+				
+</core:FragmentDefinition>

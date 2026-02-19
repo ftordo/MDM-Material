@@ -1,0 +1,183 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+ 	 xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout"
+	  xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	
+	<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+								labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+								emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+		<f:content>
+			<Label text="{i18n>fieldMat}" required="{matModel>/item/reqfield/Matnr}"/>
+			<Input value="{matModel>/item/material/Matnr}" editable="{matModel>/item/editfield/Matnr}" />
+			<Label text="{i18n>fieldMatState}" required="{matModel>/item/reqfield/State}" />
+			<Select selectedKey="{matModel>/item/material/State}" valueState="{matModel>/item/state/State}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/state}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/State}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>key}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>matgrcode}" required="{matModel>/item/reqfield/Gradecode}" />
+			<Input value="{matModel>/item/material/Gradecode}" valueState="{matModel>/item/state/Gradecode}" valueStateText="{i18n>reqFieldError}" change="onChangeInput" editable="{matModel>/item/editfield/Gradecode}"/>
+			<Label text="{i18n>matthickness}" required="{matModel>/item/reqfield/Thickness}" />
+			<StepInput value="{matModel>/item/material/Thickness}" displayValuePrecision="3" min="0" max="100" step="0.01" largerStep="1" valueStateText="{i18n>reqFieldError}"
+					valueState="{matModel>/item/state/Thickness}" description="mm" enabled="{matModel>/item/editfield/Thickness}"/>
+			<Label text="{i18n>matDensity}" required="{matModel>/item/reqfield/Density}" />
+			<StepInput value="{matModel>/item/material/Density}" displayValuePrecision="2" min="0" max="1000" step="0.1" largerStep="1" valueStateText="{i18n>reqFieldError}"
+					valueState="{matModel>/item/state/Density}" description="g/cm3" enabled="{matModel>/item/editfield/Density}"/>
+			<Label text="{i18n>matprodcatCr}" required="{matModel>/item/reqfield/Prodcat}" />
+			<Select selectedKey="{matModel>/item/material/Prodcat}" items="{flt>/helpView/paper/prodcat}" change="onChangeSeleReq"
+					valueState="{matModel>/item/state/Prodcat}" forceSelection="false" valueStateText="{i18n>reqFieldError}" enabled="{matModel>/item/editfield/Prodcat}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>key}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>fieldGlobHarmNameCr}" required="{matModel>/item/reqfield/Matname}" />
+			<Input value="{matModel>/item/material/Matname}" valueState="{matModel>/item/state/Matname}" valueStateText="{i18n>reqFieldError}" change="onChangeInput" 
+					maxLength="30" placeholder="e.g. P.2.1A TU DPP" editable="{matModel>/item/editfield/Matname}"/>
+			<Label text="{i18n>matbrandname}" required="{matModel>/item/reqfield/Brandname}"/>
+			<Input value="{matModel>/item/material/Brandname}" valueState="{matModel>/item/state/Brandname}" valueStateText="{i18n>reqFieldError}" maxLength="30" placeholder="e.g. DIAMOND PATTERN PAPER" editable="{matModel>/item/editfield/Brandname}" />
+			<Label text="{i18n>matiec}" required="{matModel>/item/reqfield/Iecstd}" />
+			<Select selectedKey="{matModel>/item/material/Iecstd}" valueState="{matModel>/item/state/Iecstd}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/iecstd}" forceSelection="false" enabled="{matModel>/item/editfield/Iecstd}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+			<!-- <Button icon="sap-icon://clear-all" press="onPressDelVal" tooltip="{i18n>fieldDelVal}" app:pathValue="Iecstd">
+				<layoutData>
+					<l:GridData span="XL1 L1 M1 S3" />
+				</layoutData>
+			</Button> -->
+			<Label text="{i18n>fieldGlobalProdMan}" required="{matModel>/item/reqfield/Globprodman}" />
+			<Select selectedKey="{matModel>/item/material/Globprodman}" valueState="{matModel>/item/state/Globprodman}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/responsib}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/Globprodman}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>matprodplant1}" required="{matModel>/item/reqfield/Plant1}" />
+			<Select selectedKey="{matModel>/item/material/Plant1}" valueState="{matModel>/item/state/Plant1}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/plant}" forceSelection="false" change="onChangeSeleReq" enabled="{matModel>/item/editfield/Plant1}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>matprodplant2}" required="{matModel>/item/reqfield/Plant2}" />
+			<Select selectedKey="{matModel>/item/material/Plant2}" valueState="{matModel>/item/state/Plant2}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/plant}" forceSelection="false" enabled="{matModel>/item/editfield/Plant2}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>	
+				<layoutData>
+				</layoutData>								
+			</Select>
+			<Label text="{i18n>matprodplant3}" required="{matModel>/item/reqfield/Plant3}" />
+			<Select selectedKey="{matModel>/item/material/Plant3}" valueState="{matModel>/item/state/Plant3}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/plant}" forceSelection="false" enabled="{matModel>/item/editfield/Plant3}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>matthirdP}" required="{matModel>/item/reqfield/Plant3rd}" />
+			<Input value="{matModel>/item/material/Plant3rd}" valueState="{matModel>/item/state/Plant3rd}" valueStateText="{i18n>reqFieldError}" maxLength="20" editable="{matModel>/item/editfield/Plant3rd}"/>
+			<Label text="{i18n>matcustspec}" required="{matModel>/item/reqfield/Cust}" />
+			<Input value="{matModel>/item/material/Cust}" valueState="{matModel>/item/state/Cust}" valueStateText="{i18n>reqFieldError}" maxLength="30" placeholder="enter customer name if customer specific" editable="{matModel>/item/editfield/Cust}"/>
+			<Label text="{i18n>mattusys}" required="{matModel>/item/reqfield/Tu}" />
+			<Select selectedKey="{matModel>/item/material/Tu}" valueState="{matModel>/item/state/Tu}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/tusys}" forceSelection="false" enabled="{matModel>/item/editfield/Tu}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+<!-- 			<Input value="{matModel>/item/material/Tu}" valueState="{matModel>/item/state/Tu}" valueStateText="{i18n>reqFieldError}" maxLength="30" editable="{matModel>/item/editfield/Tu}"/> -->
+			<Label text="{i18n>matcolour}" required="{matModel>/item/reqfield/Colour}" />
+			<Select selectedKey="{matModel>/item/material/Colour}" valueState="{matModel>/item/state/Colour}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/colour}" forceSelection="false" enabled="{matModel>/item/editfield/Colour}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>											
+			</Select>
+			<Label text="{i18n>matnitro}" required="{matModel>/item/reqfield/Nitrogen}" />
+			<Select selectedKey="{matModel>/item/material/Nitrogen}" valueState="{matModel>/item/state/Nitrogen}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/nitrogen}" forceSelection="false" enabled="{matModel>/item/editfield/Nitrogen}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>											
+			</Select>
+			<Label text="{i18n>matprintvar}" required="{matModel>/item/reqfield/Printvar}" />
+			<Select selectedKey="{matModel>/item/material/Printvar}" valueState="{matModel>/item/state/Printvar}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/printvar}" forceSelection="false" enabled="{matModel>/item/editfield/Printvar}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>											
+			</Select>
+			<Label text="{i18n>mattexture}" required="{matModel>/item/reqfield/Texture}" />
+			<Select selectedKey="{matModel>/item/material/Texture}" valueState="{matModel>/item/state/Texture}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/texture}" forceSelection="false" enabled="{matModel>/item/editfield/Texture}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>	
+				<layoutData>
+				</layoutData>								
+			</Select>
+			<Label text="{i18n>matnrpy}" required="{matModel>/item/reqfield/Nrply}" />
+			<Select selectedKey="{matModel>/item/material/Nrply}" valueState="{matModel>/item/state/Nrply}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/numply}" forceSelection="false" enabled="{matModel>/item/editfield/Nrply}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>									
+			</Select>
+			<Label text="{i18n>matcuffed}" required="{matModel>/item/reqfield/Cuffed}" />
+			<Select selectedKey="{matModel>/item/material/Cuffed}" valueState="{matModel>/item/state/Cuffed}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/countxt}" forceSelection="false" enabled="{matModel>/item/editfield/Cuffed}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>											
+			</Select>
+			<Label text="{i18n>matairper}" required="{matModel>/item/reqfield/Airperm}" />
+			<Select selectedKey="{matModel>/item/material/Airperm}" valueState="{matModel>/item/state/Airperm}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/airperm}" forceSelection="false" enabled="{matModel>/item/editfield/Airperm}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>	
+				<layoutData>
+				</layoutData>								
+			</Select>
+			<Label text="{i18n>matlaminate}" required="{matModel>/item/reqfield/Laminate}" />
+			<Select selectedKey="{matModel>/item/material/Laminate}" valueState="{matModel>/item/state/Laminate}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/lamstruc}" forceSelection="false" enabled="{matModel>/item/editfield/Laminate}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>
+			<Label text="{i18n>matpowdis}" required="{matModel>/item/reqfield/Powdis}" />
+			<Select selectedKey="{matModel>/item/material/Powdis}" valueState="{matModel>/item/state/Powdis}" valueStateText="{i18n>reqFieldError}"
+					items="{flt>/helpView/paper/powdis}" forceSelection="false" enabled="{matModel>/item/editfield/Powdis}">
+				<items>
+					<core:Item text="{flt>val}"	key="{flt>val}" />
+				</items>										
+			</Select>			
+			<Label text="{i18n>matprodhier}" required="{matModel>/item/reqfield/Prodhir}" />
+			<FlexBox alignItems="Start" width="100%">
+				<items>
+					<Input value="{matModel>/item/material/Prodhir}" valueHelpRequest="onHelpReq" editable="{matModel>/item/editfield/Prodhir}"
+						   valueState="{matModel>/item/state/Prodhir}" valueStateText="{i18n>reqFieldError}">
+						<layoutData>
+							<FlexItemData growFactor="3" />
+						</layoutData>	   
+					</Input>
+					<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+						<customData>
+							<core:CustomData key="modelKey" value="PRODUCT_HIERARCHY" writeToDom="false" />
+							<core:CustomData key="helpType" value="tree" writeToDom="false" />
+							<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+						</customData>
+						<layoutData>
+							<FlexItemData growFactor="1" />
+						</layoutData>
+					</Button>
+				</items>
+			</FlexBox>
+		</f:content>
+	</f:SimpleForm>
+	
+</core:FragmentDefinition>

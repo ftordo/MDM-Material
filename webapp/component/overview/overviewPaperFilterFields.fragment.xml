@@ -1,0 +1,176 @@
+<core:FragmentDefinition
+	xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout"
+	xmlns:wd="wema.bc.component.template.page"
+	xmlns:wdc="wema.bc.component.template.pageContent"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+
+	<wdc:filterItem label="{i18n>matgrcode}" pathSrv="Gradecode" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/gre}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>	
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E3PS1_U_GR_PS1" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matthickness}" pathSrv="Thickness" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/thick}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>	
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E3PS1_U_TH_PS1_MM" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matprodhier}" pathSrv="Prodhir" filterSize="s">
+		<wdc:content>
+			<Input value="" showSuggestion="true" suggestionItemSelected="onSugSel" suggest="onStartSug"
+				valueHelpRequest="onHelpReq" editable="true">
+				<customData>
+					<core:CustomData key="helpVal" value="key" writeToDom="false" />
+				</customData>	
+			</Input>
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="PRODUCT_HIERARCHY" writeToDom="false" />
+					<core:CustomData key="helpType" value="tree" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matprodcat}" pathSrv="Prodcat" filterSize="m">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/prodcat}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>key}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>	
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E0_U_PRODUCT_CAT" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>fieldGlobHarmName}" pathSrv="Matname" filterSize="m">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/glob}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_EO_GLOBAL_NAME" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matbrandname}"	pathSrv="Brandname" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/brand}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E0_BRAND" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matprodplant1}" pathSrv="Plant1" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/plant}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>	
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E0_U_PLANT_PRODUCTION_TXT" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>matiec}" pathSrv="Iecstd" filterSize="m">
+		<wdc:content>
+			<Select forceSelection="false" items="{flt>/helpView/paper/iecstd}" width="100%">
+				<items>
+					<core:Item text="{flt>val}" key="{flt>val}" />
+				</items>
+				<customData>
+					<core:CustomData key="helpVal" value="val" writeToDom="false" />
+				</customData>
+			</Select>	
+		</wdc:content>
+		<wdc:helpBtn>
+			<Button icon="sap-icon://value-help" press="onHelpReq" type="Transparent">
+				<customData>
+					<core:CustomData key="modelKey" value="HLP_E0_STANDARD" writeToDom="false" />
+					<core:CustomData key="helpType" value="list" writeToDom="false" />
+					<core:CustomData key="helpCase" value="paper" writeToDom="false" />
+				</customData>
+			</Button>
+		</wdc:helpBtn>
+	</wdc:filterItem>
+
+</core:FragmentDefinition>

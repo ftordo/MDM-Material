@@ -1,0 +1,40 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+ 	 xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout">
+	
+	<f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="" labelSpanXL="3"
+				labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+				emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+		<f:content>
+			<Label text="{i18n>matstate}" required="{matModel>/item/reqfield/State}"/>
+			<Input value="{matModel>/item/material/State}" editable="{matModel>/item/editfield/State}" />
+			<Label text="{i18n>matgrcode}" required="{matModel>/item/reqfield/Gradecode}" />
+			<Input value="{matModel>/item/material/Gradecode}" editable="{matModel>/item/editfield/Gradecode}" />
+			<Label text="{i18n>matthickness}" required="{matModel>/item/reqfield/Thickness}" />
+			<Input value="{matModel>/item/material/Thickness}" editable="{matModel>/item/editfield/Thickness}" />
+ 			<Label text="{i18n>matDensity}" required="{matModel>/item/reqfield/Density}" /> 
+ 			<Input value="{matModel>/item/material/Density}" editable="{matModel>/item/editfield/Density}" />
+			<Label text="{i18n>fieldMatName}" required="{matModel>/item/reqfield/Prodcat}" />
+			<Input value="{matModel>/item/material/Prodcat} {matModel>/item/material/Matname}" editable="{matModel>/item/editfield/Prodcat}" />
+			<Label text="{i18n>matbrandname}" required="{matModel>/item/reqfield/Brandname}" />
+			<Input value="{matModel>/item/material/Brandname}" editable="{matModel>/item/editfield/Brandname}" />																
+			<Label text="{i18n>matiec}" required="{matModel>/item/reqfield/Iecstd}" />
+			<Input value="{matModel>/item/material/Iecstd}" editable="{matModel>/item/editfield/Iecstd}" />
+			<Label text="{i18n>fieldGlobalProdMan}" required="{matModel>/item/reqfield/Globprodman}" />
+		    <Input value="{matModel>/item/material/Globprodman}" editable="{matModel>/item/editfield/Globprodman}" />									
+			<Label text="{i18n>matplants}" required="{matModel>/item/reqfield/Plant1}" />
+			<TextArea editable="{matModel>/item/editfield/Plant1}" value="{parts: ['matModel>/item/material/Plant1', 'matModel>/item/material/Plant2', 'matModel>/item/material/Plant3', 'matModel>/item/material/Plant3rd'], formatter: '.onFormatPlant'}" growing="true" width="100%"/>
+			<Label text="{i18n>fieldMatNr}" required="{matModel>/item/reqfield/Matnr}" />
+			<Input value="{matModel>/item/material/Matnr}" editable="{matModel>/item/editfield/Matnr}" />
+			<Label text="{i18n>fieldMatDescInt}" required="{matModel>/item/reqfield/Descri}" />
+			<Input value="{matModel>/item/material/Descri}" editable="{matModel>/item/editfield/Descri}" />	
+			<Button icon="sap-icon://form" press="onPressDesc" tooltip="{i18n>fieldDescBtn}">
+				<layoutData>
+					<l:GridData span="XL1 L1 M1 S3" />
+				</layoutData>
+			</Button>		
+			<Label text="{i18n>matprodhier}" required="{matModel>/item/reqfield/Prodhir}" />
+			<Input value="{matModel>/item/material/Prodhir} {matModel>/item/material/ProdhirTxt}" editable="{matModel>/item/editfield/Prodhir}" />																
+		</f:content>
+	</f:SimpleForm>
+	
+</core:FragmentDefinition>

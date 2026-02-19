@@ -1,0 +1,23 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page" 
+	xmlns:wdc="wema.bc.component.template.pageContent" xmlns:html="http://www.w3.org/1999/xhtml" >
+
+	<wdc:filterTabItem showFilterBtn="true" showFilterReset="true" title="{i18n>mdmMatPaper}" key="matpap" showNewButton="false" showFilterFields="true"
+					showInfoBtn="true" showMaxCountFld="true" changeMaxCount="onChangeMaxCountPap" initMaxCount="100" showSearchField="false"
+					model="" modelPath="/mdmobjSet('ZMDMMATPAP')/REQ" errorFilterModel="onErrorModel" showDetailTab="false">
+		<wdc:filterFields>
+			<core:Fragment fragmentName="wema.mdmmat.component.approv.overviewFilterFields" type="XML"/>
+		</wdc:filterFields>
+		<wdc:tableResult>
+			<core:Fragment fragmentName="wema.mdmmat.component.approv.overviewTableResultPaper" type="XML"/>
+		</wdc:tableResult>
+		<wdc:helpInfoContent>
+			<mvc:XMLView viewName="wema/bc/component/js/help/helpInfo">
+				<mvc:customData>
+					<core:CustomData key="binding" value="SE" writeToDom="false" />
+					<core:CustomData key="case" value="MA" writeToDom="false" />
+				</mvc:customData>
+			</mvc:XMLView>
+		</wdc:helpInfoContent>
+	</wdc:filterTabItem>
+</core:FragmentDefinition>

@@ -1,0 +1,26 @@
+ <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" >
+
+    <Table headerText="{i18n>mdmTitleSubReq} {req>/Reqid}" items="{req>/diff}">
+		<columns>
+			<Column>
+				<Text text="" />
+			</Column>
+			<Column>
+				<Text text="{i18n>requestOldData}" />
+			</Column>
+			<Column>
+				<Text text="{i18n>requestNewData}" />
+			</Column>									
+			</columns>
+		<items>
+			<ColumnListItem>
+				<cells>
+					<Label text="{req>name}" />
+					<Text text="{req>oldItem}" />
+					<ObjectNumber number="{req>newItem}" state="{req>state}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>			
+
+</core:FragmentDefinition>

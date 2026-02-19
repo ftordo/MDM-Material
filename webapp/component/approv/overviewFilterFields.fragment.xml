@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"	xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:vm="sap.ui.comp.variants" xmlns:layout="sap.ui.layout" xmlns:wd="wema.bc.component.template.page"	xmlns:wdc="wema.bc.component.template.pageContent"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+
+	<wdc:filterItem label="{i18n>reqCaseType}" pathSrv="Casetype" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false">
+				<items>
+					<core:Item text="{i18n>reqCaseCreate}" key="CR" />
+					<core:Item text="{i18n>reqCaseUpdate}" key="UP" />
+					<core:Item text="{i18n>reqCaseDelete}" key="DL" />
+				</items>
+			</Select>
+		</wdc:content>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>reqState}" pathSrv="State" filterSize="s">
+		<wdc:content>
+			<Select forceSelection="false">
+				<items>					
+					<core:Item text="{i18n>reqStateCreated}" key="CR" />
+					<core:Item text="{i18n>reqStateDeleted}" key="DE" />
+					<core:Item text="{i18n>reqStateApproved}" key="AP" />
+					<core:Item text="{i18n>reqStateReject}" key="RE" />
+					<core:Item text="{i18n>reqStateUpdate}" key="UP" />
+					<core:Item text="{i18n>reqStateProgress}" key="IP" />
+				</items>
+			</Select>
+		</wdc:content>
+	</wdc:filterItem>	
+	<wdc:filterItem label="{i18n>reqDateFrom}" pathSrv="Creatdat" filterSize="s">
+		<wdc:content>
+			<DatePicker />
+		</wdc:content>
+	</wdc:filterItem>
+	<wdc:filterItem label="{i18n>reqDateTo}" pathSrv="Enddat" filterSize="s">
+		<wdc:content>
+			<DatePicker />
+		</wdc:content>
+	</wdc:filterItem>
+
+</core:FragmentDefinition>
